@@ -2,34 +2,37 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Building2, Warehouse, Milestone, ArrowRight } from "lucide-react";
+import { Trophy, Landmark, Hotel, ArrowRight } from "lucide-react";
 
 const proyectos = [
   {
-    icon: Building2,
-    categoria: "Comercial",
-    titulo: "Centro Empresarial Zona Rosa",
-    descripcion: "Interventoría técnica y gerencia de obra para complejo de oficinas de 18 pisos en Bogotá.",
-    valor: "$24.000M",
-    año: "2023",
+    icon: Trophy,
+    slug: "berbice-cricket-stadium",
+    categoria: "Deportivo",
+    titulo: "Berbice Cricket Stadium",
+    descripcion: "Construcción y gerencia de proyecto para estadio internacional de cricket y centro multipropósito de 36.612 m² en Guyana.",
+    valor: "USD 27M",
+    año: "2024",
     color: "bg-blue-pale text-blue-brand",
   },
   {
-    icon: Warehouse,
-    categoria: "Industrial",
-    titulo: "Planta Logística Norte",
-    descripcion: "Gerencia integral de construcción de bodega logística de 12.000 m² en la Sabana de Bogotá.",
-    valor: "$8.500M",
-    año: "2022",
+    icon: Landmark,
+    slug: "government-office-complex",
+    categoria: "Gubernamental",
+    titulo: "Government Office Complex",
+    descripcion: "Gerencia integral para complejo gubernamental de 4 torres de oficinas de 12 niveles, helipuerto, estacionamientos y urbanismo en Guyana.",
+    valor: "",
+    año: "2024",
     color: "bg-secondary text-navy",
   },
   {
-    icon: Milestone,
-    categoria: "Infraestructura",
-    titulo: "Vía Terciaria Cundinamarca",
-    descripcion: "Interventoría de obras de infraestructura vial para mejoramiento de conectividad regional.",
-    valor: "$15.000M",
-    año: "2024",
+    icon: Hotel,
+    slug: "hotel-four-points",
+    categoria: "Hotelero",
+    titulo: "Hotel Four Points",
+    descripcion: "Gerencia integral del desarrollo de hotel de estándar internacional de 23.824 m² en Georgetown, Guyana.",
+    valor: "USD 70M",
+    año: "2023",
     color: "bg-blue-pale text-blue-brand",
   },
 ];
@@ -70,9 +73,10 @@ const ProjectsSection = () => {
           {proyectos.map((p, i) => {
             const Icon = p.icon;
             return (
-              <div
+              <Link
                 key={p.titulo}
-                className={`group bg-white border border-border rounded-xl overflow-hidden card-lift cursor-default transition-all duration-700 ${
+                href={`/proyectos#${p.slug}`}
+                className={`group block bg-white border border-border rounded-xl overflow-hidden card-lift transition-all duration-700 ${
                   visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
                 }`}
                 style={{ transitionDelay: `${i * 120 + 100}ms` }}
@@ -103,8 +107,8 @@ const ProjectsSection = () => {
 
                   <div className="flex items-center justify-between pt-4 border-t border-border">
                     <div>
-                      <span className="font-body text-muted-foreground text-xs block mb-0.5">Valor</span>
-                      <span className="font-display text-navy font-bold text-base">{p.valor} COP</span>
+                      <span className="font-body text-muted-foreground text-xs block mb-0.5">{p.valor ? "Valor" : "Ver proyecto"}</span>
+                      <span className="font-display text-navy font-bold text-base">{p.valor || p.categoria}</span>
                     </div>
                     <div className="w-8 h-8 rounded-lg bg-blue-pale flex items-center justify-center group-hover:bg-navy transition-colors duration-300">
                       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-blue-brand group-hover:text-white transition-colors duration-300">
@@ -113,7 +117,7 @@ const ProjectsSection = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

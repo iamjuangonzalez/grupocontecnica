@@ -5,6 +5,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight, X, Ruler, Building2, MapPin, Layers, Maximize2 } from "lucide-react";
 
 type Proyecto = {
+  slug: string;
   titulo: string;
   area: string;
   cliente: string;
@@ -12,40 +13,55 @@ type Proyecto = {
   ubicacion: string;
   descripcion: string;
   imagenes: string[];
+  contain?: boolean; // fotos verticales: mostrar completas en vez de recortar
 };
 
 // ponytail: datos hardcodeados; mover a src/lib cuando haya más de un puñado de proyectos.
 const proyectos: Proyecto[] = [
   {
+    slug: "hotel-four-points",
     titulo: "Hotel Four Points",
     area: "23.824 m²",
     cliente: "Caribbean Green Building Inc.",
     sector: "Hotelero",
     ubicacion: "Georgetown, Guyana",
     descripcion:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Gerencia integral e interventoría técnica de la construcción del complejo hotelero, garantizando el cumplimiento de estándares internacionales de calidad, presupuesto y cronograma. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
+      "El Four Points by Sheraton – Guyana es un proyecto hotelero de gran escala ubicado en Georgetown, desarrollado bajo los estándares internacionales de la marca Marriott. Con un área construida aproximada de 23.824 m², el proyecto integra habitaciones, zonas comunes, áreas de servicio y espacios complementarios, junto con los diferentes sistemas técnicos y especialidades requeridos para la operación de una infraestructura hotelera de alto nivel. Grupo Contécnica participa en la gerencia integral del proyecto, liderando procesos de control de costos y presupuestos, programación y seguimiento de obra, procura nacional e internacional, coordinación técnica y gestión de contratistas y proveedores. Este acompañamiento permite articular las diferentes disciplinas y etapas de ejecución, anticipar riesgos y controlar los recursos del proyecto, buscando garantizar el cumplimiento de los estándares de calidad, alcance, costo y plazo establecidos para su desarrollo.",
     imagenes: Array.from({ length: 8 }, (_, i) => `/proyectos/hotel-four-points/${i + 1}.webp`),
   },
   {
+    slug: "berbice-cricket-stadium",
     titulo: "Berbice Cricket Stadium",
     area: "36.612 m²",
     cliente: "Caribbean Green Construction Inc.",
     sector: "Deportivo",
     ubicacion: "Palmyra Berbice, Guyana",
     descripcion:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Gerencia integral e interventoría técnica de la construcción del estadio de cricket, garantizando el cumplimiento de estándares internacionales de calidad, presupuesto y cronograma. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
+      "Construcción de un estadio internacional de cricket y centro multipropósito en Guyana, desarrollado bajo estándares de clase mundial. El proyecto contempla un área construida de 36.612 m², una inversión superior a USD 27 millones y una capacidad para más de 10.000 espectadores. Diseñado para albergar competencias deportivas de alto nivel, así como eventos culturales y de entretenimiento, este complejo representa un hito en la infraestructura deportiva de la región y un referente de ingeniería, calidad y desarrollo sostenible.",
     imagenes: Array.from({ length: 5 }, (_, i) => `/proyectos/berbice-cricket/${i + 1}.webp`),
   },
-  // ponytail: placeholders — reemplazar imágenes y datos cuando lleguen los otros proyectos.
   {
-    titulo: "Proyecto en construcción",
-    area: "12.000 m²",
-    cliente: "Cliente por confirmar",
-    sector: "Industrial",
-    ubicacion: "Bogotá, Colombia",
+    slug: "government-office-complex",
+    titulo: "Government Office Complex",
+    area: "54.000 m²",
+    cliente: "Caribbean Green Infrastructure Inc.",
+    sector: "Gubernamental",
+    ubicacion: "Georgetown, Guyana",
     descripcion:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    imagenes: Array.from({ length: 4 }, (_, i) => `/proyectos/hotel-four-points/${i + 1}.webp`),
+      "El Government Office Complex (GOC) es un ambicioso proyecto de infraestructura gubernamental ubicado en Georgetown, Guyana, concebido para centralizar en un solo complejo moderno las principales entidades del Gobierno y mejorar la eficiencia en la prestación de servicios públicos. El desarrollo comprende la construcción de cuatro torres de oficinas de doce niveles con capacidad para albergar aproximadamente 6.000 funcionarios, además de un edificio de servicios, helipuerto, áreas de estacionamiento y obras de urbanismo complementarias. El proyecto incorpora sistemas de alta tecnología para climatización, protección contra incendios, abastecimiento de agua, tratamiento de aguas residuales, respaldo eléctrico y gestión inteligente de edificios, siguiendo estándares internacionales de diseño y construcción. Asimismo, busca cumplir criterios de sostenibilidad y eficiencia energética mediante la certificación EDGE, consolidándose como uno de los proyectos públicos más importantes y representativos del crecimiento económico e institucional de Guyana.",
+    imagenes: Array.from({ length: 8 }, (_, i) => `/proyectos/goc/${i + 1}.webp`),
+  },
+  {
+    slug: "proyecto-privado-cajica",
+    titulo: "Proyecto Privado Cajicá",
+    area: "800 m²",
+    cliente: "Privado",
+    sector: "Construcción y remodelación",
+    ubicacion: "Cajicá, Colombia",
+    descripcion:
+      "El proyecto, ubicado en Cajicá, Cundinamarca, está conformado por cuatro viviendas unifamiliares de tres pisos, cada una con un área aproximada de 60 m² por nivel, para un total cercano a 180 m² construidos por unidad. La distribución fue planteada para aprovechar de manera eficiente los espacios, integrando sala, comedor y cocina abierta con las áreas exteriores. Cada vivienda cuenta con habitaciones con buena iluminación y ventilación natural, baños con divisiones en vidrio templado, vestier, zona de ropas independiente, dos parqueaderos, jardín privado y una zona cubierta de BBQ para reuniones y actividades familiares. En materia de acabados se destacan las fachadas en ladrillo a la vista, la ventanería de gran formato, la carpintería arquitectónica fabricada a la medida, los mesones tipo mármol, los pisos en tonos madera y las escaleras de estructura metálica con peldaños en madera y barandas en vidrio. Las cubiertas inclinadas con estructura de madera a la vista complementan el diseño y aportan calidez a los espacios del último nivel. El proyecto tuvo un presupuesto aproximado de $600 millones de pesos por vivienda, equivalente a una inversión total cercana a los $2.400 millones.",
+    imagenes: Array.from({ length: 3 }, (_, i) => `/proyectos/cajica/${i + 1}.webp`),
+    contain: true,
   },
 ];
 
@@ -92,7 +108,7 @@ function ProjectBlock({ proyecto, first }: { proyecto: Proyecto; first: boolean 
   }, [lightbox, go]);
 
   return (
-    <div className={first ? "" : "pt-16 mt-16 border-t border-border"}>
+    <div id={proyecto.slug} className={`scroll-mt-28 ${first ? "" : "pt-16 mt-16 border-t border-border"}`}>
       <div className="mb-6">
         <span className="section-badge mb-3">{proyecto.sector}</span>
         <h2 className="font-display text-navy text-2xl md:text-3xl font-extrabold mt-3">
@@ -117,7 +133,7 @@ function ProjectBlock({ proyecto, first }: { proyecto: Proyecto; first: boolean 
           fill
           priority={first}
           sizes="(max-width: 768px) 100vw, 900px"
-          className="object-cover"
+          className={proyecto.contain ? "object-contain" : "object-cover"}
         />
 
         {/* Flechas */}

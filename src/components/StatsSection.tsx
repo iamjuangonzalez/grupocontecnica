@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const estadisticas = [
-  { value: 120, suffix: "+", label: "Proyectos Ejecutados" },
+  { value: 10,  suffix: "+", label: "Proyectos ejecutados" },
   { value: 10,  suffix: "+", label: "Años de Experiencia" },
   { value: 98,  suffix: "%", label: "Clientes Satisfechos" },
-  { value: 500, suffix: "M+", label: "COP Gestionados" },
+  { value: 150, suffix: "M+", label: "USD gestionados" },
 ];
 
 const useCountUp = (target: number, duration: number, active: boolean) => {

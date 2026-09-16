@@ -61,7 +61,7 @@ const FooterSection = () => {
               />
             </div>
             <p className="font-body text-white/65 text-sm leading-relaxed max-w-xs mb-5">
-              Gerencia e Interventoría de Proyectos de construcción en Colombia. Soluciones estratégicas, resultados reales.
+              Gerencia, interventoría y gestión integral de proyectos de construcción en Colombia y a nivel internacional. Soluciones estratégicas, resultados reales.
             </p>
             <button
               onClick={() => scrollTo("contacto")}

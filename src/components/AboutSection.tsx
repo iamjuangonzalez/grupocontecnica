@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Award, Users, Target } from "lucide-react";
 
 const diferenciadores = [
-  "Consultoría independiente e imparcial",
-  "Ingenieros y gestores certificados",
-  "Informes transparentes y en tiempo real",
-  "Acompañamiento en todo el ciclo de vida",
-  "Amplia experiencia en el sector colombiano",
-  "Comprometidos con la sostenibilidad",
+  "Gerencia integral de proyectos",
+  "Interventoría y control de obra",
+  "Gestión de costos y presupuestos",
+  "Programación y control de cronogramas",
+  "Procura y gestión de contratación",
+  "Coordinación técnica multidisciplinaria",
 ];
 
 const highlights = [
@@ -54,7 +54,7 @@ const AboutSection = () => {
                   Grupo Contécnica
                 </h3>
                 <p className="font-body text-white/60 text-sm leading-relaxed mb-8">
-                  Fundada para transformar la manera en que se gestionan los proyectos de construcción en Colombia, combinando rigor técnico con un enfoque estratégico.
+                  Transformamos desafíos de construcción en soluciones técnicas y estratégicas, acompañando a nuestros clientes desde la planeación hasta la entrega del proyecto.
                 </p>
                 <div className="flex gap-6">
                   {highlights.map((h) => {
@@ -92,13 +92,16 @@ const AboutSection = () => {
           }`}>
             <span className="section-badge mb-4">Quiénes somos</span>
             <h2 className="font-display text-navy text-3xl md:text-4xl font-extrabold mt-3 mb-5">
-              Su socio estratégico en construcción
+              Su socio estratégico en la gestión de proyectos
             </h2>
             <p className="font-body text-muted-foreground text-base leading-relaxed mb-3">
-              Grupo Contécnica es una firma especializada en Gerencia e Interventoría de Proyectos de construcción. Nuestro equipo multidisciplinario acompaña a clientes públicos y privados en cada etapa.
+              Grupo Contécnica S.A.S. es una firma especializada en gerencia, interventoría y gestión integral de proyectos de construcción, brindando acompañamiento técnico y estratégico durante todas las etapas del proyecto.
+            </p>
+            <p className="font-body text-muted-foreground text-base leading-relaxed mb-3">
+              Integramos costos, programación, procura, coordinación técnica y control de obra para optimizar recursos, anticipar riesgos y contribuir al cumplimiento de los objetivos de alcance, tiempo, costo y calidad.
             </p>
             <p className="font-body text-muted-foreground text-base leading-relaxed mb-8">
-              Combinamos rigor técnico con un enfoque estratégico para entregar proyectos a tiempo, dentro del presupuesto y con los más altos estándares de calidad.
+              Nuestro equipo multidisciplinario participa en proyectos institucionales, comerciales, hoteleros y de infraestructura, tanto en Colombia como a nivel internacional.
             </p>
 
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">

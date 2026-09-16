@@ -7,7 +7,7 @@ export const site = {
 	shortName: "Contécnica",
 	url: SITE_URL,
 	description:
-		"Empresa especializada en Gerencia e Interventoría de Proyectos de construcción en Colombia. Soluciones estratégicas, resultados reales.",
+		"Firma especializada en gerencia, interventoría y gestión integral de proyectos de construcción en Colombia y a nivel internacional. Soluciones estratégicas, resultados reales.",
 	email: "gerencia@gcontecnica.com",
 	telephone: "+573165699584",
 	whatsapp: "+573165699584",
