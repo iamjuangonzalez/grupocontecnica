@@ -40,7 +40,11 @@ const ContactSection = () => {
   const info = [
     { icon: MapPin,        label: "Dirección",  value: "Calle 174b No 55c 10, Bogotá" },
     { icon: Mail,          label: "Correo",     value: "gerencia@gcontecnica.com",  href: "mailto:gerencia@gcontecnica.com" },
-    { icon: Phone,         label: "Teléfono",   value: "+57 (316) 569-9584",        href: "tel:+573165699584" },
+    { icon: Phone,         label: "Teléfonos",  value: (
+      <span className="flex flex-col gap-1">
+        {site.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className="hover:opacity-80 transition-opacity">{p.label}</a>)}
+      </span>
+    ) },
     { icon: MessageCircle, label: "WhatsApp",   value: "+57 (316) 569-9584",        href: "https://wa.me/573165699584" },
   ];
 

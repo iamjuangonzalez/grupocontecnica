@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-	/* config options here */
+	// 90 para las galerías de proyectos (fotos de obra se veían borrosas a 75, el default).
+	images: { qualities: [75, 90] },
 };
 
 export default nextConfig;

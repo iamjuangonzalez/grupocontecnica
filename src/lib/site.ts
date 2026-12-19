@@ -11,6 +11,12 @@ export const site = {
 	email: "gerencia@gcontecnica.com",
 	telephone: "+573165699584",
 	whatsapp: "+573165699584",
+	phones: [
+		{ tel: "+573212140384", label: "+57 (321) 214-0384" },
+		{ tel: "+573165699584", label: "+57 (316) 569-9584" },
+		{ tel: "+573203582454", label: "+57 (320) 358-2454" },
+		{ tel: "+573203184968", label: "+57 (320) 318-4968" },
+	],
 	address: {
 		street: "Calle 174b No 55c 10",
 		city: "Bogotá",

@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 		siteName: site.name,
 		title: "Grupo Contécnica – Gerencia e Interventoría de Proyectos",
 		description: site.description,
-		images: [{ url: "/hero-construction.jpg", width: 1200, height: 630, alt: site.name }],
+		images: [{ url: "/hero-construction.jpg", width: 1920, height: 1080, alt: site.name }],
 	},
 	twitter: {
 		card: "summary_large_image",
@@ -64,6 +64,13 @@ const jsonLd = {
 	email: site.email,
 	telephone: site.telephone,
 	image: `${SITE_URL}/hero-construction.jpg`,
+	logo: `${SITE_URL}/logo-contecnica.jpg`,
+	contactPoint: site.phones.map((p) => ({
+		"@type": "ContactPoint",
+		telephone: p.tel,
+		contactType: "customer service",
+		availableLanguage: "es",
+	})),
 	address: {
 		"@type": "PostalAddress",
 		streetAddress: site.address.street,
@@ -71,7 +78,7 @@ const jsonLd = {
 		addressRegion: site.address.region,
 		addressCountry: site.address.country,
 	},
-	areaServed: site.areaServed,
+	areaServed: [site.areaServed, "Guyana"],
 	knowsAbout: ["Gerencia de proyectos", "Interventoría de obra", "Construcción"],
 };
 

@@ -8,6 +8,17 @@ export const metadata: Metadata = {
   description:
     "Portafolio de proyectos de construcción ejecutados por Grupo Contécnica: gerencia e interventoría con resultados reales.",
   alternates: { canonical: "/proyectos" },
+  // openGraph del hijo reemplaza al del layout completo: repetir siteName/locale/type.
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    siteName: "Grupo Contécnica",
+    url: "/proyectos",
+    title: "Proyectos Ejecutados | Grupo Contécnica",
+    description:
+      "Portafolio de proyectos de construcción ejecutados por Grupo Contécnica: gerencia e interventoría con resultados reales.",
+    images: [{ url: "/proyectos/hotel-four-points/1.webp", alt: "Hotel Four Points — Grupo Contécnica" }],
+  },
 };
 
 export default function ProyectosPage() {

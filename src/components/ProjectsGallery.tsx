@@ -14,6 +14,7 @@ type Proyecto = {
   descripcion: string;
   imagenes: string[];
   contain?: boolean; // fotos verticales: mostrar completas en vez de recortar
+  nuevas?: number; // las primeras N imágenes llevan la etiqueta "Avance reciente"
 };
 
 // ponytail: datos hardcodeados; mover a src/lib cuando haya más de un puñado de proyectos.
@@ -38,7 +39,8 @@ const proyectos: Proyecto[] = [
     ubicacion: "Palmyra Berbice, Guyana",
     descripcion:
       "Construcción de un estadio internacional de cricket y centro multipropósito en Guyana, desarrollado bajo estándares de clase mundial. El proyecto contempla un área construida de 36.612 m², una inversión superior a USD 27 millones y una capacidad para más de 10.000 espectadores. Diseñado para albergar competencias deportivas de alto nivel, así como eventos culturales y de entretenimiento, este complejo representa un hito en la infraestructura deportiva de la región y un referente de ingeniería, calidad y desarrollo sostenible.",
-    imagenes: Array.from({ length: 5 }, (_, i) => `/proyectos/berbice-cricket/${i + 1}.webp`),
+    imagenes: [6, 7, 8, 9, 10, 11, 12, 13, 1, 2, 3, 4, 5].map((n) => `/proyectos/berbice-cricket/${n}.webp`), // 6-13 = avance reciente
+    nuevas: 8,
   },
   {
     slug: "government-office-complex",
@@ -60,8 +62,7 @@ const proyectos: Proyecto[] = [
     ubicacion: "Cajicá, Colombia",
     descripcion:
       "El proyecto, ubicado en Cajicá, Cundinamarca, está conformado por cuatro viviendas unifamiliares de tres pisos, cada una con un área aproximada de 60 m² por nivel, para un total cercano a 180 m² construidos por unidad. La distribución fue planteada para aprovechar de manera eficiente los espacios, integrando sala, comedor y cocina abierta con las áreas exteriores. Cada vivienda cuenta con habitaciones con buena iluminación y ventilación natural, baños con divisiones en vidrio templado, vestier, zona de ropas independiente, dos parqueaderos, jardín privado y una zona cubierta de BBQ para reuniones y actividades familiares. En materia de acabados se destacan las fachadas en ladrillo a la vista, la ventanería de gran formato, la carpintería arquitectónica fabricada a la medida, los mesones tipo mármol, los pisos en tonos madera y las escaleras de estructura metálica con peldaños en madera y barandas en vidrio. Las cubiertas inclinadas con estructura de madera a la vista complementan el diseño y aportan calidez a los espacios del último nivel. El proyecto tuvo un presupuesto aproximado de $600 millones de pesos por vivienda, equivalente a una inversión total cercana a los $2.400 millones.",
-    imagenes: Array.from({ length: 3 }, (_, i) => `/proyectos/cajica/${i + 1}.webp`),
-    contain: true,
+    imagenes: Array.from({ length: 17 }, (_, i) => `/proyectos/cajica-2/${i + 1}.webp`),
   },
 ];
 
@@ -71,6 +72,12 @@ const meta = [
   { icon: Layers, label: "Sector", key: "sector" as const },
   { icon: MapPin, label: "Ubicación", key: "ubicacion" as const },
 ];
+
+const NuevaBadge = ({ className }: { className: string }) => (
+  <span className={`pointer-events-none absolute z-20 flex items-center gap-1.5 rounded-full bg-blue-brand px-3 py-1.5 text-xs font-semibold text-white shadow-navy ${className}`}>
+    <span className="h-1.5 w-1.5 rounded-full bg-white" /> Avance reciente
+  </span>
+);
 
 function ProjectBlock({ proyecto, first }: { proyecto: Proyecto; first: boolean }) {
   const imgs = proyecto.imagenes;
@@ -83,6 +90,14 @@ function ProjectBlock({ proyecto, first }: { proyecto: Proyecto; first: boolean 
   );
 
   // Swipe en móvil (carrusel y lightbox)
+  // Mantener visible (centrada) la miniatura activa. scrollTo en la tira, no scrollIntoView: ese también movería la página.
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = strip.current?.children[index] as HTMLElement | undefined;
+    if (!strip.current || !el) return;
+    strip.current.scrollTo({ left: el.offsetLeft - (strip.current.clientWidth - el.clientWidth) / 2, behavior: "smooth" });
+  }, [index]);
+
   const touchX = useRef(0);
   const swipe = {
     onTouchStart: (e: React.TouchEvent) => (touchX.current = e.touches[0].clientX),
@@ -133,6 +148,7 @@ function ProjectBlock({ proyecto, first }: { proyecto: Proyecto; first: boolean 
           fill
           priority={first}
           sizes="(max-width: 768px) 100vw, 900px"
+          quality={90}
           className={proyecto.contain ? "object-contain" : "object-cover"}
         />
 
@@ -152,6 +168,8 @@ function ProjectBlock({ proyecto, first }: { proyecto: Proyecto; first: boolean 
           <ChevronRight size={22} />
         </button>
 
+        {index < (proyecto.nuevas ?? 0) && <NuevaBadge className="left-3 top-3" />}
+
         {/* Hint + contador */}
         <div className="pointer-events-none absolute right-3 top-3 z-20 flex items-center gap-1.5 rounded-full bg-navy/70 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
           <Maximize2 size={12} /> {index + 1}/{imgs.length}
@@ -159,7 +177,7 @@ function ProjectBlock({ proyecto, first }: { proyecto: Proyecto; first: boolean 
       </div>
 
       {/* Miniaturas */}
-      <div className="mt-3 flex gap-2 overflow-x-auto p-px pb-2">
+      <div ref={strip} className="relative mt-3 flex gap-2 overflow-x-auto p-px pb-2">
         {imgs.map((src, i) => (
           <button
             key={src + i}
@@ -170,6 +188,9 @@ function ProjectBlock({ proyecto, first }: { proyecto: Proyecto; first: boolean 
             aria-label={`Ver imagen ${i + 1}`}
           >
             <Image src={src} alt="" fill sizes="96px" className="object-cover" />
+            {i < (proyecto.nuevas ?? 0) && (
+              <span className="absolute left-1 top-1 rounded bg-blue-brand px-1 text-[9px] font-bold uppercase leading-4 text-white">Nueva</span>
+            )}
           </button>
         ))}
       </div>
@@ -228,9 +249,11 @@ function ProjectBlock({ proyecto, first }: { proyecto: Proyecto; first: boolean 
               alt={`${proyecto.titulo} — imagen ${index + 1}`}
               fill
               sizes="92vw"
+          quality={90}
               className="object-contain"
             />
           </div>
+          {index < (proyecto.nuevas ?? 0) && <NuevaBadge className="left-5 top-5" />}
           <span className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-white">
             {index + 1} / {imgs.length}
           </span>

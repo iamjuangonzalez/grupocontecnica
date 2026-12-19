@@ -3,9 +3,6 @@
 import Image from "next/image";
 import { ArrowRight, ChevronDown, Phone } from "lucide-react";
 
-const scrollTo = (id: string) =>
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-
 const HeroSection = () => {
   return (
     <section id="inicio" className="relative min-h-screen flex items-center overflow-hidden">
@@ -47,18 +44,18 @@ const HeroSection = () => {
 
           {/* CTAs */}
           <div className="flex flex-wrap gap-3 opacity-0 animate-fade-in-up delay-400">
-            <button
-              onClick={() => scrollTo("contacto")}
+            <a
+              href="#contacto"
               className="flex items-center gap-2 font-body text-sm font-semibold px-6 py-3 rounded-lg bg-blue-brand text-white hover:bg-blue-brand/90 transition-all duration-200 shadow-navy"
             >
               Solicitar Consulta <ArrowRight size={15} />
-            </button>
-            <button
-              onClick={() => scrollTo("servicios")}
+            </a>
+            <a
+              href="#servicios"
               className="flex items-center gap-2 font-body text-sm font-semibold px-6 py-3 rounded-lg bg-white/10 border border-white/30 text-white hover:bg-white/20 backdrop-blur-sm transition-all duration-200"
             >
               Ver Servicios
-            </button>
+            </a>
             <a
               href="tel:+573165699584"
               className="flex items-center gap-2 font-body text-sm font-medium px-6 py-3 rounded-lg text-white/75 hover:text-white transition-colors"
@@ -70,13 +67,13 @@ const HeroSection = () => {
       </div>
 
       {/* Scroll indicator */}
-      <button
-        onClick={() => scrollTo("servicios")}
+      <a
+        href="#servicios"
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-white/50 hover:text-white transition-colors animate-bounce"
         aria-label="Desplazarse hacia abajo"
       >
         <ChevronDown size={22} />
-      </button>
+      </a>
     </section>
   );
 };

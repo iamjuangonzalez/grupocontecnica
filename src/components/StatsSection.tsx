@@ -5,12 +5,12 @@ import { useEffect, useRef, useState } from "react";
 const estadisticas = [
   { value: 10,  suffix: "+", label: "Proyectos ejecutados" },
   { value: 10,  suffix: "+", label: "Años de Experiencia" },
-  { value: 98,  suffix: "%", label: "Clientes Satisfechos" },
+  { value: 100, suffix: "%", label: "Clientes Satisfechos" },
   { value: 150, suffix: "M+", label: "USD gestionados" },
 ];
 
 const useCountUp = (target: number, duration: number, active: boolean) => {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(target); // SSR/buscadores ven el valor real
   useEffect(() => {
     if (!active) return;
     let current = 0;

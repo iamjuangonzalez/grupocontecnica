@@ -1,22 +1,20 @@
 "use client";
 
 import Image from "next/image";
+import { site } from "@/lib/site";
 import { ArrowRight, MapPin, Mail, Phone, MessageCircle } from "lucide-react";
 
 const marcas = [
-  { src: "/marcas/CYG.png",        alt: "CYG" },
+  { src: "/marcas/cyg-2.png",        alt: "C&G Ingeniería y Construcciones", dark: true }, // ponytail: logo blanco, necesita fondo oscuro
   { src: "/marcas/caribbean.png",  alt: "Caribbean" },
   { src: "/marcas/coninsa.png",    alt: "Coninsa" },
-  { src: "/marcas/owen.svg",       alt: "Owen" },
+  { src: "/marcas/owen.jpg",       alt: "Owen Steel Company" },
   { src: "/marcas/pcm.png",        alt: "PCM" },
   { src: "/marcas/pijao.jpeg",     alt: "Pijao" },
   { src: "/marcas/therrestra.webp", alt: "Therrestra" },
 ];
 
 const FooterSection = () => {
-  const scrollTo = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-
   return (
     <footer className="relative overflow-hidden bg-gradient-to-b from-navy to-[hsl(215_70%_16%)]">
       {/* Glow radiante */}
@@ -32,15 +30,15 @@ const FooterSection = () => {
           {marcas.map((m) => (
             <div
               key={m.src}
-              className="flex h-16 w-32 items-center justify-center rounded-xl bg-white px-4 shadow-lg shadow-black/20 ring-1 ring-white/10 transition-transform duration-200 hover:-translate-y-1"
+              className={`flex h-20 w-40 items-center justify-center rounded-xl ${"dark" in m ? "bg-navy" : "bg-white"} px-4 shadow-lg shadow-black/20 ring-1 ring-white/10 transition-transform duration-200 hover:-translate-y-1`}
             >
               <Image
                 src={m.src}
                 alt={m.alt}
-                width={120}
-                height={48}
+                width={160}
+                height={64}
                 unoptimized={m.src.endsWith(".svg")}
-                className="max-h-10 w-auto object-contain"
+                className="max-h-14 w-auto object-contain"
               />
             </div>
           ))}
@@ -63,19 +61,19 @@ const FooterSection = () => {
             <p className="font-body text-white/65 text-sm leading-relaxed max-w-xs mb-5">
               Gerencia, interventoría y gestión integral de proyectos de construcción en Colombia y a nivel internacional. Soluciones estratégicas, resultados reales.
             </p>
-            <button
-              onClick={() => scrollTo("contacto")}
+            <a
+              href="/#contacto"
               className="inline-flex items-center gap-2 font-body text-blue-brand text-sm font-semibold hover:gap-3 transition-all duration-200"
             >
               Solicitar Cotización <ArrowRight size={14} />
-            </button>
+            </a>
           </div>
 
           {/* Nav */}
           <div>
-            <h4 className="font-body text-white text-xs font-semibold tracking-widest uppercase mb-5">
+            <h2 className="font-body text-white text-xs font-semibold tracking-widest uppercase mb-5">
               Navegación
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {[
                 { label: "Inicio",    id: "inicio" },
@@ -85,12 +83,12 @@ const FooterSection = () => {
                 { label: "Contacto",  id: "contacto" },
               ].map((l) => (
                 <li key={l.id}>
-                  <button
-                    onClick={() => scrollTo(l.id)}
+                  <a
+                    href={`/#${l.id}`}
                     className="font-body text-white/65 text-sm hover:text-white transition-colors"
                   >
                     {l.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -98,9 +96,9 @@ const FooterSection = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="font-body text-white text-xs font-semibold tracking-widest uppercase mb-5">
+            <h2 className="font-body text-white text-xs font-semibold tracking-widest uppercase mb-5">
               Contacto
-            </h4>
+            </h2>
             <ul className="space-y-3">
               <li className="flex items-start gap-2">
                 <MapPin size={13} className="text-blue-brand mt-0.5 flex-shrink-0" />
@@ -114,12 +112,14 @@ const FooterSection = () => {
                   <span className="font-body text-xs">gerencia@gcontecnica.com</span>
                 </a>
               </li>
-              <li>
-                <a href="tel:+573165699584" className="flex items-center gap-2 text-white/65 hover:text-white transition-colors">
-                  <Phone size={13} className="text-blue-brand flex-shrink-0" />
-                  <span className="font-body text-xs">+57 (316) 569-9584</span>
-                </a>
-              </li>
+              {site.phones.map((p) => (
+                <li key={p.tel}>
+                  <a href={`tel:${p.tel}`} className="flex items-center gap-2 text-white/65 hover:text-white transition-colors">
+                    <Phone size={13} className="text-blue-brand flex-shrink-0" />
+                    <span className="font-body text-xs">{p.label}</span>
+                  </a>
+                </li>
+              ))}
               <li>
                 <a href="https://wa.me/573165699584" target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-2 text-white/65 hover:text-white transition-colors">

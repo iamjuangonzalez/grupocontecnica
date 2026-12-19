@@ -22,13 +22,8 @@ const Navbar = () => {
     { label: "Contacto",  id: "contacto" },
   ];
 
-  const scrollTo = (id: string) => {
-    setMenuOpen(false);
-    const el = document.getElementById(id);
-    // ponytail: si la sección no está en esta página (ej. /proyectos), navega al landing con hash.
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-    else window.location.href = `/#${id}`;
-  };
+  // <a href> reales para que los buscadores sigan la navegación; el scroll suave lo da CSS (html { scroll-behavior }).
+  const close = () => setMenuOpen(false);
 
   return (
     <nav className={`fixed left-0 right-0 z-40 transition-all duration-300 ${
@@ -38,23 +33,23 @@ const Navbar = () => {
     }`}>
       <div className="container mx-auto flex items-center justify-between h-16">
         {/* Logo */}
-        <button onClick={() => scrollTo("inicio")} className="flex items-center">
+        <a href="/" className="flex items-center">
           <Image
             src={isScrolled ? "/logo_w.png" : "/logo.jpeg"}
             alt="Grupo Contécnica"
-            width={700}
-            height={399}
+            width={93}
+            height={48}
             priority
             className={`h-12 w-auto ${isScrolled ? "brightness-0 invert" : ""}`}
           />
-        </button>
+        </a>
 
         {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-1">
           {links.map((link) => (
             <li key={link.id}>
-              <button
-                onClick={() => scrollTo(link.id)}
+              <a
+                href={`/#${link.id}`}
                 className={`font-body text-sm font-medium px-3 py-2 rounded-md transition-colors nav-link-underline ${
                   isScrolled
                     ? "text-white/80 hover:text-white hover:bg-white/10"
@@ -62,12 +57,12 @@ const Navbar = () => {
                 }`}
               >
                 {link.label}
-              </button>
+              </a>
             </li>
           ))}
           <li className="ml-3">
-            <button
-              onClick={() => scrollTo("contacto")}
+            <a
+              href="/#contacto"
               className={`font-body text-sm font-semibold px-5 py-2 rounded-lg transition-all duration-200 ${
                 isScrolled
                   ? "bg-blue-brand text-white hover:bg-blue-brand/90 shadow-navy"
@@ -75,7 +70,7 @@ const Navbar = () => {
               }`}
             >
               Cotizar
-            </button>
+            </a>
           </li>
         </ul>
 
@@ -98,21 +93,23 @@ const Navbar = () => {
           <ul className="container mx-auto py-3 flex flex-col">
             {links.map((link) => (
               <li key={link.id}>
-                <button
-                  onClick={() => scrollTo(link.id)}
-                  className="font-body text-foreground hover:text-navy hover:bg-secondary text-sm font-medium w-full text-left px-3 py-2.5 rounded-md"
+                <a
+                  href={`/#${link.id}`}
+                  onClick={close}
+                  className="block font-body text-foreground hover:text-navy hover:bg-secondary text-sm font-medium w-full text-left px-3 py-2.5 rounded-md"
                 >
                   {link.label}
-                </button>
+                </a>
               </li>
             ))}
             <li className="pt-2 px-3 pb-2">
-              <button
-                onClick={() => scrollTo("contacto")}
-                className="font-body text-sm font-semibold px-5 py-2.5 bg-navy text-white w-full rounded-lg hover:bg-navy-mid transition-colors"
+              <a
+                href="/#contacto"
+                onClick={close}
+                className="block text-center font-body text-sm font-semibold px-5 py-2.5 bg-navy text-white w-full rounded-lg hover:bg-navy-mid transition-colors"
               >
                 Solicitar Cotización
-              </button>
+              </a>
             </li>
           </ul>
         </div>
