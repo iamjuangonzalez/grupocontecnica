@@ -45,12 +45,12 @@ public/          # hero-construction.jpg, favicon
 Este sitio prioriza SEO. Lo que ya está montado:
 
 - **Metadata completa** en `layout.tsx`: `title` con template, description, keywords, `metadataBase`, canonical, OpenGraph + Twitter card (usan `hero-construction.jpg`), directivas de `robots`.
-- **JSON-LD** `ProfessionalService` con NAP (nombre, dirección, teléfono, email, área de servicio) inyectado en el `<body>`.
+- **JSON-LD** `GeneralContractor` (la empresa es una constructora) con NAP (nombre, dirección, teléfono, email, área de servicio) inyectado en el `<body>`.
 - **`sitemap.xml` y `robots.txt`** generados por Next (`sitemap.ts` / `robots.ts`). No poner un `robots.txt` estático en `public/` — sombrearía al dinámico.
 - **`lang="es"`**, HTML semántico (`<main>`, `<section>` con `id`), jerarquía de headings.
 - Datos de negocio centralizados en `src/lib/site.ts` — editar ahí, no duplicar.
 
-> **`SITE_URL` en `src/lib/site.ts` es un dominio asumido** (`https://www.gcontecnica.com`). Confirmar y ajustar antes de publicar: alimenta canonical, OpenGraph, sitemap y JSON-LD.
+> **Dominio canónico: `https://grupocontecnica.com`** (sin www), en `SITE_URL` de `src/lib/site.ts`. Alimenta canonical, OpenGraph, sitemap y JSON-LD; `www` debe redirigir aquí.
 
 ## Design system (`src/app/globals.css`)
 

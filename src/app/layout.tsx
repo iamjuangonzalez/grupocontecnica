@@ -18,11 +18,15 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: {
-		default: "Grupo Contécnica – Gerencia e Interventoría de Proyectos",
+		default: "Grupo Contécnica – Constructora, Gerencia e Interventoría de Obras",
 		template: "%s | Grupo Contécnica",
 	},
 	description: site.description,
 	keywords: [
+		"constructora",
+		"constructora en Bogotá",
+		"empresa de construcción",
+		"construcción y remodelación",
 		"gerencia de proyectos",
 		"interventoría",
 		"interventoría de obra",
@@ -38,13 +42,13 @@ export const metadata: Metadata = {
 		locale: "es_CO",
 		url: SITE_URL,
 		siteName: site.name,
-		title: "Grupo Contécnica – Gerencia e Interventoría de Proyectos",
+		title: "Grupo Contécnica – Constructora, Gerencia e Interventoría de Obras",
 		description: site.description,
 		images: [{ url: "/hero-construction.jpg", width: 1920, height: 1080, alt: site.name }],
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Grupo Contécnica – Gerencia e Interventoría de Proyectos",
+		title: "Grupo Contécnica – Constructora, Gerencia e Interventoría de Obras",
 		description: site.description,
 		images: ["/hero-construction.jpg"],
 	},
@@ -57,7 +61,7 @@ export const metadata: Metadata = {
 
 const jsonLd = {
 	"@context": "https://schema.org",
-	"@type": "ProfessionalService",
+	"@type": "GeneralContractor",
 	name: site.name,
 	description: site.description,
 	url: SITE_URL,
@@ -79,7 +83,7 @@ const jsonLd = {
 		addressCountry: site.address.country,
 	},
 	areaServed: [site.areaServed, "Guyana"],
-	knowsAbout: ["Gerencia de proyectos", "Interventoría de obra", "Construcción"],
+	knowsAbout: ["Construcción", "Remodelaciones", "Gerencia de proyectos", "Interventoría de obra", "Presupuestos de obra"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
